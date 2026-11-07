@@ -174,7 +174,7 @@ public class ShaderEnvironment {
 					new Color(0x99a3bb),
 					new Color(0xf2f7ff));
 
-	public static ShaderEnvironment dawn = new ShaderEnvironment()
+	public static ShaderEnvironment twilight = new ShaderEnvironment()
 			.setLightColors(
 					new Color(0xaa776d),
 					new Color(0x444455),
@@ -218,19 +218,31 @@ public class ShaderEnvironment {
 					new Color(0xf1f8fa),
 					new Color(0xdae9ee),
 					new Color(0x4099e8),
-					new Color(0xffd6eefa, true));
+					new Color(0xd6eefa));
 
 	public static ShaderEnvironment newDawn = new ShaderEnvironment()
 			.setLightColors(
-					new Color(0xffe2b9),
-					new Color(0x4d73cc),
+					new Color(0xffcd8c), // 0xffe2b9
+					new Color(0x5574bc), // 0x4d73cc
 					new Color(0x405999))
 			.setSkyColors(
 					new Color(0xf0e8d4),
 					new Color(0xd4e1ec),
 					new Color(0x6883c4),
-					new Color(0xffd7e8ee, true));
-	
-	public static ShaderEnvironment[] environments = {clearDay, evening, dawn, clearNight, cloudyNight, dawn, evening};
+					new Color(0xd7e8ee));
+
+	public static ShaderEnvironment daybreak = new ShaderEnvironment()
+			.setLightColors(
+					new Color(0xffaf75),
+					new Color(0x5e6293),
+					new Color(0x31406b))
+			.setSkyColors(
+					new Color(0xd4b99e),
+					new Color(0xb0b3c6),
+					new Color(0x516b98),
+					new Color(0xd5c6b8))
+			.setRenderStars(true, 0.75f, 0.85f, 1f);
+
+	public static ShaderEnvironment[] environments = {clearDay, evening, twilight, clearNight, cloudyNight, twilight, evening};
 
 }

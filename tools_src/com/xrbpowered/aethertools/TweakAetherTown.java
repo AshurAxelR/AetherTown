@@ -56,8 +56,8 @@ public class TweakAetherTown extends AetherTown {
 		return align(parentSize, align) + margins - align(margins*2f, align) - align(size, align);
 	}
 	
-	private static final ShaderEnvironment[] environments = {newDay, newDawn, dawn, clearNight};
-	private static final String[] environmentNames = {"day", "dawn", "twilight", "night"};
+	private static final ShaderEnvironment[] environments = {newDay, newDawn, daybreak, twilight, clearNight};
+	private static final String[] environmentNames = {"day", "dawn", "daybreak", "twilight", "night"};
 	private static final int numColors = 7;
 
 	private UINode widgets;

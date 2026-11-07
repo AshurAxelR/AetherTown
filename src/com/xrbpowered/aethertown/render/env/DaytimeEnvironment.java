@@ -17,9 +17,11 @@ public class DaytimeEnvironment extends ShaderEnvironment {
 		if(c<-18f)
 			copyFrom(clearNight);
 		else if(c<-6f)
-			blend(clearNight, dawn, (c+18f)/12f);
+			blend(clearNight, twilight, (c+18f)/12f);
+		else if(c<0f)
+			blend(twilight, daybreak, (c+6f)/6f);
 		else if(c<6f)
-			blend(dawn, newDawn, (c+6f)/12f);
+			blend(daybreak, newDawn, (c+0f)/6f);
 		else if(c<18f)
 			blend(newDawn, newDay, (c-6f)/12f);
 		else

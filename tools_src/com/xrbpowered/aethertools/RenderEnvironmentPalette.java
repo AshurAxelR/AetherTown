@@ -18,7 +18,7 @@ public class RenderEnvironmentPalette {
 	private static final int swatchSize = 32;
 	private static final String outputName = "environment_palette.png";
 
-	public static ShaderEnvironment[] environments = {clearDay, evening, dawn, clearNight, cloudyNight};
+	public static ShaderEnvironment[] environments = {clearDay, evening, twilight, clearNight, cloudyNight};
 	
 
 	private static Color getEnvColor(ShaderEnvironment env, int index) {
