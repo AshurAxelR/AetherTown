@@ -11,6 +11,8 @@ import org.lwjgl.opengl.GL20;
 import org.lwjgl.opengl.GL32;
 
 import com.xrbpowered.aethertown.render.LevelRenderer;
+import com.xrbpowered.aethertown.render.env.ShaderEnvironment.EnvironmentShader;
+import com.xrbpowered.aethertown.render.env.ShaderEnvironment.EnvironmentUniforms;
 import com.xrbpowered.aethertown.world.region.Region;
 import com.xrbpowered.aethertown.world.stars.BlackBodySpectrum;
 import com.xrbpowered.aethertown.world.stars.Star;
@@ -27,9 +29,10 @@ public class StarRenderer {
 			.addAttrib("in_Magnitude", 1)
 			.addAttrib("in_Color", 3);
 
-	public class StarShader extends CameraShader {
+	public class StarShader extends CameraShader implements EnvironmentShader {
 		private int modelMatrixLocation;
-		
+		private EnvironmentUniforms envUniforms;
+
 		public StarShader(float renderScale) {
 			super(vertexInfo, "shaders/env/stars_v.glsl", "shaders/env/stars_f.glsl");
 			followCamera = true;
@@ -39,8 +42,14 @@ public class StarRenderer {
 		@Override
 		protected void storeUniformLocations() {
 			super.storeUniformLocations();
+			envUniforms = new EnvironmentUniforms(pId);
 			modelMatrixLocation = GL20.glGetUniformLocation(pId, "modelMatrix");
 			initSamplers(new String[] {"dataBlockLighting"});
+		}
+		
+		@Override
+		public EnvironmentUniforms getEnvironmentUniforms() {
+			return envUniforms;
 		}
 		
 		@Override

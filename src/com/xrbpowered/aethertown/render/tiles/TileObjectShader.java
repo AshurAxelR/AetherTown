@@ -4,12 +4,14 @@ import org.lwjgl.opengl.GL20;
 
 import com.xrbpowered.aethertown.render.LevelRenderer;
 import com.xrbpowered.aethertown.render.ObjectShader;
+import com.xrbpowered.aethertown.render.env.ShaderEnvironment.EnvironmentShader;
+import com.xrbpowered.aethertown.render.env.ShaderEnvironment.EnvironmentUniforms;
 import com.xrbpowered.gl.res.shader.CameraShader;
 import com.xrbpowered.gl.res.shader.InstanceInfo;
 import com.xrbpowered.gl.res.shader.Shader;
 import com.xrbpowered.gl.res.texture.Texture;
 
-public class TileObjectShader extends CameraShader implements ObjectInfoUser {
+public class TileObjectShader extends CameraShader implements ObjectInfoUser, EnvironmentShader {
 
 	public static final InstanceInfo instanceInfo = new InstanceInfo(ObjectShader.vertexInfo)
 			.addAttrib("ins_Position", 3)
@@ -23,6 +25,7 @@ public class TileObjectShader extends CameraShader implements ObjectInfoUser {
 	private int viewYLocation;
 	private int levelSizeLocation;
 	private int levelOffsetLocation;
+	private EnvironmentUniforms envUniforms;
 
 	protected TileObjectShader(InstanceInfo info, String pathVS, String pathFS, String[] defs) {
 		super(info, pathVS, pathFS, defs);
@@ -39,12 +42,18 @@ public class TileObjectShader extends CameraShader implements ObjectInfoUser {
 	@Override
 	protected void storeUniformLocations() {
 		super.storeUniformLocations();
+		envUniforms = new EnvironmentUniforms(pId);
 		viewYLocation = GL20.glGetUniformLocation(pId, "viewY");
 		levelSizeLocation = GL20.glGetUniformLocation(pId, "levelSize");
 		levelOffsetLocation = GL20.glGetUniformLocation(pId, "levelOffset");
 		initSamplers(getSamplerNames());
 	}
 	
+	@Override
+	public EnvironmentUniforms getEnvironmentUniforms() {
+		return envUniforms;
+	}
+
 	@Override
 	public void updateUniforms() {
 		super.updateUniforms();

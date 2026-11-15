@@ -7,16 +7,19 @@ import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL20;
 
 import com.xrbpowered.aethertown.render.LevelRenderer;
+import com.xrbpowered.aethertown.render.env.ShaderEnvironment.EnvironmentShader;
+import com.xrbpowered.aethertown.render.env.ShaderEnvironment.EnvironmentUniforms;
 import com.xrbpowered.aethertown.render.sprites.SpriteComponent;
 import com.xrbpowered.aethertown.render.sprites.SpriteShader;
 import com.xrbpowered.gl.res.mesh.StaticMesh;
 
 public class SunRenderer {
 
-	public class SunShader extends SpriteShader {
+	public class SunShader extends SpriteShader implements EnvironmentShader {
 		
 		private int positionLocation;
-		
+		private EnvironmentUniforms envUniforms;
+
 		public SunShader() {
 			super(SpriteShader.vertexInfo, "shaders/env/sun_v.glsl", "shaders/env/sun_f.glsl");
 			followCamera = true;
@@ -30,7 +33,13 @@ public class SunRenderer {
 		@Override
 		protected void storeUniformLocations() {
 			super.storeUniformLocations();
+			envUniforms = new EnvironmentUniforms(pId);
 			positionLocation = GL20.glGetUniformLocation(pId, "position");
+		}
+		
+		@Override
+		public EnvironmentUniforms getEnvironmentUniforms() {
+			return envUniforms;
 		}
 		
 		@Override

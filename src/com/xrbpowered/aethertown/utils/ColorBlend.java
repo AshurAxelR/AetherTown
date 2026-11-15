@@ -3,6 +3,8 @@ package com.xrbpowered.aethertown.utils;
 import java.awt.Color;
 import java.security.InvalidParameterException;
 
+import org.joml.Vector4f;
+
 public class ColorBlend {
 
 	private final float[] stops;
@@ -37,6 +39,22 @@ public class ColorBlend {
 		float g = MathUtils.clamp(MathUtils.lerp(c0.getGreen(), c1.getGreen(), s)/255f);
 		float b = MathUtils.clamp(MathUtils.lerp(c0.getBlue(), c1.getBlue(), s)/255f);
 		return new Color(r, g, b);
+	}
+	
+	public static Vector4f toVector(Color c, Vector4f dest) {
+		if(dest==null)
+			dest = new Vector4f();
+		dest.set(c.getRed()/255f, c.getGreen()/255f, c.getBlue()/255f, c.getAlpha()/255f);
+		return dest;
+	}
+
+	public static Color fromVector(Vector4f v) {
+		return new Color(
+			MathUtils.clamp(v.x),
+			MathUtils.clamp(v.y),
+			MathUtils.clamp(v.z),
+			MathUtils.clamp(v.w)
+		);
 	}
 
 }

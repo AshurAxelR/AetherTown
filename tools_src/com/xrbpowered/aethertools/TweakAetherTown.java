@@ -1,6 +1,8 @@
 package com.xrbpowered.aethertools;
 
 import static com.xrbpowered.aethertown.render.env.ShaderEnvironment.*;
+import static com.xrbpowered.aethertown.utils.ColorBlend.fromVector;
+import static com.xrbpowered.aethertown.utils.ColorBlend.toVector;
 import static com.xrbpowered.zoomui.GraphAssist.align;
 
 import java.awt.Color;
@@ -153,19 +155,19 @@ public class TweakAetherTown extends AetherTown {
 	private static Color getEnvColor(ShaderEnvironment env, int index) {
 		switch(index) {
 			case 0:
-				return env.lightColor;
+				return fromVector(env.lightColor);
 			case 1:
-				return env.midColor;
+				return fromVector(env.midColor);
 			case 2:
-				return env.shadowColor;
+				return fromVector(env.shadowColor);
 			case 3:
-				return env.cloudColor;
+				return fromVector(env.cloudColor);
 			case 4:
-				return env.horizonColor;
+				return fromVector(env.horizonColor);
 			case 5:
-				return env.zenithColor;
+				return fromVector(env.zenithColor);
 			case 6:
-				return env.lightSkyColor;
+				return fromVector(env.lightSkyColor);
 			default:
 				throw new IllegalArgumentException("index "+index);
 		}
@@ -174,25 +176,25 @@ public class TweakAetherTown extends AetherTown {
 	private static void setEnvColor(ShaderEnvironment env, int index, Color color) {
 		switch(index) {
 			case 0:
-				env.lightColor = color;
+				toVector(color, env.lightColor);
 				break;
 			case 1:
-				env.midColor = color;
+				toVector(color, env.midColor);
 				break;
 			case 2:
-				env.shadowColor = color;
+				toVector(color, env.shadowColor);
 				break;
 			case 3:
-				env.cloudColor = color;
+				toVector(color, env.cloudColor);
 				break;
 			case 4:
-				env.horizonColor = color;
+				toVector(color, env.horizonColor);
 				break;
 			case 5:
-				env.zenithColor = color;
+				toVector(color, env.zenithColor);
 				break;
 			case 6:
-				env.lightSkyColor = color;
+				toVector(color, env.lightSkyColor);
 				break;
 			default:
 				throw new IllegalArgumentException("index "+index);
@@ -202,14 +204,14 @@ public class TweakAetherTown extends AetherTown {
 	private static void printEnvTemplate(ShaderEnvironment env) {
 		System.out.println("new ShaderEnvironment()");
 		System.out.println("\t\t.setLightColors(");
-		System.out.printf("\t\t\t\tnew Color(0x%06x),%n", env.lightColor.getRGB() & 0xffffff);
-		System.out.printf("\t\t\t\tnew Color(0x%06x),%n", env.midColor.getRGB() & 0xffffff);
-		System.out.printf("\t\t\t\tnew Color(0x%06x))%n", env.shadowColor.getRGB() & 0xffffff);
+		System.out.printf("\t\t\t\tnew Color(0x%06x),%n", fromVector(env.lightColor).getRGB() & 0xffffff);
+		System.out.printf("\t\t\t\tnew Color(0x%06x),%n", fromVector(env.midColor).getRGB() & 0xffffff);
+		System.out.printf("\t\t\t\tnew Color(0x%06x))%n", fromVector(env.shadowColor).getRGB() & 0xffffff);
 		System.out.println("\t\t.setSkyColors(");
-		System.out.printf("\t\t\t\tnew Color(0x%06x),%n", env.cloudColor.getRGB() & 0xffffff);
-		System.out.printf("\t\t\t\tnew Color(0x%06x),%n", env.horizonColor.getRGB() & 0xffffff);
-		System.out.printf("\t\t\t\tnew Color(0x%06x),%n", env.zenithColor.getRGB() & 0xffffff);
-		System.out.printf("\t\t\t\tnew Color(0x%08x, true))", env.lightSkyColor.getRGB());
+		System.out.printf("\t\t\t\tnew Color(0x%06x),%n", fromVector(env.cloudColor).getRGB() & 0xffffff);
+		System.out.printf("\t\t\t\tnew Color(0x%06x),%n", fromVector(env.horizonColor).getRGB() & 0xffffff);
+		System.out.printf("\t\t\t\tnew Color(0x%06x),%n", fromVector(env.zenithColor).getRGB() & 0xffffff);
+		System.out.printf("\t\t\t\tnew Color(0x%08x, true))", fromVector(env.lightSkyColor).getRGB());
 		if(env.renderStars)
 			System.out.printf("%n\t\t.setRenderStars(true, %ff, %ff, %ff);%n", env.lightWashTop, env.lightWashBottom, env.lightSkyWash);
 		else

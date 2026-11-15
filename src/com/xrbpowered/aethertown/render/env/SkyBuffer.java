@@ -4,6 +4,8 @@ import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL20;
 
 import com.xrbpowered.aethertown.render.LevelRenderer;
+import com.xrbpowered.aethertown.render.env.ShaderEnvironment.EnvironmentShader;
+import com.xrbpowered.aethertown.render.env.ShaderEnvironment.EnvironmentUniforms;
 import com.xrbpowered.aethertown.render.sprites.SpriteComponent;
 import com.xrbpowered.gl.res.buffer.OffscreenBuffer;
 import com.xrbpowered.gl.res.buffer.RenderTarget;
@@ -14,19 +16,27 @@ import com.xrbpowered.gl.ui.pane.PaneShader;
 
 public class SkyBuffer {
 
-	public class SkyShader extends CameraShader {
+	public class SkyShader extends CameraShader implements EnvironmentShader {
 		public SkyShader() {
 			super(PaneShader.vertexInfo, "shaders/env/skyq_v.glsl", "shaders/env/skyq_f.glsl");
 			followCamera = true;
 		}
 		
 		private int fovLocation, aspectRatioLocation;
+		private EnvironmentUniforms envUniforms;
+		
 		@Override
 		protected void storeUniformLocations() {
 			super.storeUniformLocations();
+			envUniforms = new EnvironmentUniforms(pId);
 			fovLocation = GL20.glGetUniformLocation(pId, "fov");
 			aspectRatioLocation = GL20.glGetUniformLocation(pId, "aspectRatio");
 			initSamplers(new String[] {"dataBlockLighting"});
+		}
+		
+		@Override
+		public EnvironmentUniforms getEnvironmentUniforms() {
+			return envUniforms;
 		}
 		
 		@Override

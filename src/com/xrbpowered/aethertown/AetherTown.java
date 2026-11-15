@@ -9,6 +9,7 @@ import java.awt.event.KeyEvent;
 import java.util.ArrayList;
 
 import org.joml.Vector3f;
+import org.joml.Vector4f;
 
 import com.xrbpowered.aethertown.actions.ObserverAction;
 import com.xrbpowered.aethertown.render.LevelCache;
@@ -37,6 +38,7 @@ import com.xrbpowered.aethertown.ui.hud.Hud;
 import com.xrbpowered.aethertown.ui.hud.LookController;
 import com.xrbpowered.aethertown.ui.hud.RotatedPaneShader;
 import com.xrbpowered.aethertown.utils.AbstractConfig;
+import com.xrbpowered.aethertown.utils.ColorBlend;
 import com.xrbpowered.aethertown.utils.Corner;
 import com.xrbpowered.aethertown.utils.Dir;
 import com.xrbpowered.aethertown.utils.MathUtils;
@@ -75,7 +77,7 @@ import com.xrbpowered.zoomui.MouseInfo;
 
 public class AetherTown extends UIClient {
 
-	public static final String version = "a.0.3.6-dev5";
+	public static final String version = "a.0.3.6-dev6";
 	
 	public static final float pawnHeight = 1.55f;
 	
@@ -231,7 +233,7 @@ public class AetherTown extends UIClient {
 				Shader.resolveIncludes = true;
 				Shader.xunifyDefs = true;
 				
-				clearColor = environment.horizonColor;
+				clearColor = ColorBlend.fromVector(environment.horizonColor);
 				camera = new CameraActor.Perspective().setFov(settings.fov).setRange(0.05f, environment.fogFar).setAspectRatio(getWidth(), getHeight());
 				
 				walkController = new WalkController(input) {
@@ -503,8 +505,8 @@ public class AetherTown extends UIClient {
 	
 	public String getDebugInfo() {
 		String s = String.format("%.1f fps", getFps());
-		Color c = environment.lightColor;
-		float illum = c.getRed()/255f + c.getGreen()/255f + c.getBlue()/255f;
+		Vector4f c = environment.lightColor;
+		float illum = c.x + c.y + c.z;
 		s += String.format(" illum:%.2f", illum);
 		s += "\n";
 		

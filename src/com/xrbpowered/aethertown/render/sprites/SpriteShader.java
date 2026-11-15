@@ -6,6 +6,8 @@ import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL20;
 
 import com.xrbpowered.aethertown.render.LevelRenderer;
+import com.xrbpowered.aethertown.render.env.ShaderEnvironment.EnvironmentShader;
+import com.xrbpowered.aethertown.render.env.ShaderEnvironment.EnvironmentUniforms;
 import com.xrbpowered.aethertown.render.tiles.ObjectInfo;
 import com.xrbpowered.aethertown.render.tiles.ObjectInfoUser;
 import com.xrbpowered.gl.res.shader.CameraShader;
@@ -15,7 +17,7 @@ import com.xrbpowered.gl.res.shader.VertexInfo;
 import com.xrbpowered.gl.res.texture.Texture;
 import com.xrbpowered.gl.scene.CameraActor;
 
-public class SpriteShader extends CameraShader implements ObjectInfoUser {
+public class SpriteShader extends CameraShader implements ObjectInfoUser, EnvironmentShader {
 
 	public static final VertexInfo vertexInfo = new VertexInfo()
 			.addAttrib("in_Position", 2)
@@ -32,7 +34,8 @@ public class SpriteShader extends CameraShader implements ObjectInfoUser {
 	private int invAspectRatioLocation;
 	private int fovFactorLocation;
 	private int levelOffsetLocation;
-	
+	private EnvironmentUniforms envUniforms;
+
 	protected SpriteShader(VertexInfo info, String pathVS, String pathFS) {
 		super(info, pathVS, pathFS);
 	} 
@@ -48,12 +51,18 @@ public class SpriteShader extends CameraShader implements ObjectInfoUser {
 	@Override
 	protected void storeUniformLocations() {
 		super.storeUniformLocations();
+		envUniforms = new EnvironmentUniforms(pId);
 		invAspectRatioLocation = GL20.glGetUniformLocation(pId, "invAspectRatio");
 		fovFactorLocation = GL20.glGetUniformLocation(pId, "fovFactor");
 		levelOffsetLocation = GL20.glGetUniformLocation(pId, "levelOffset");
 		initSamplers(getSamplerNames());
 	}
 	
+	@Override
+	public EnvironmentUniforms getEnvironmentUniforms() {
+		return envUniforms;
+	}
+
 	@Override
 	public void updateUniforms() {
 		super.updateUniforms();

@@ -1,5 +1,6 @@
 package com.xrbpowered.aethertown.render.env;
 
+import static com.xrbpowered.aethertown.utils.ColorBlend.toVector;
 import static com.xrbpowered.gl.res.shader.Shader.uniform;
 
 import java.awt.Color;
@@ -10,27 +11,124 @@ import org.lwjgl.opengl.GL20;
 
 import com.xrbpowered.aethertown.render.BlockLighting;
 import com.xrbpowered.aethertown.render.tiles.IllumLayer;
-import com.xrbpowered.aethertown.utils.ColorBlend;
 import com.xrbpowered.aethertown.utils.MathUtils;
 import com.xrbpowered.aethertown.world.Tile;
 import com.xrbpowered.aethertown.world.stars.WorldTime;
-import com.xrbpowered.gl.res.shader.Shader;
 
 public class ShaderEnvironment {
 
+	public static interface EnvironmentShader {
+		public int getProgramId();
+		public EnvironmentUniforms getEnvironmentUniforms();
+	}
+	
+	public static class EnvironmentUniforms {
+		private int cloudColorLocation;
+		private int horizonColorLocation;
+		private int zenithColorLocation;
+		private int lightSkyColorLocation;
+		private int lightSkyDirectionLocation;
+
+		private int illumTriggerLocation;
+		private int illumMaskLocation;
+		private int fogNearLocation;
+		private int fogFarLocation;
+
+		private int cloudTopLocation;
+		private int cloudBottomLocation;
+		private int cloudNearLocation;
+
+		private int lightDirectionLocation;
+		private int lightColorLocation;
+		private int midColorLocation;
+		private int shadowColorLocation;
+
+		private int lightWashTopLocation;
+		private int lightWashBottomLocation;
+		private int lightSkyWashLocation;
+
+		private int flashColorLocation;
+
+		public EnvironmentUniforms(int pId) {
+			storeUniformLocations(pId);
+		}
+		
+		public void storeUniformLocations(int pId) {
+			cloudColorLocation = GL20.glGetUniformLocation(pId, "cloudColor");
+			horizonColorLocation = GL20.glGetUniformLocation(pId, "horizonColor");
+			zenithColorLocation = GL20.glGetUniformLocation(pId, "zenithColor");
+			lightSkyColorLocation = GL20.glGetUniformLocation(pId, "lightSkyColor");
+			lightSkyDirectionLocation = GL20.glGetUniformLocation(pId, "lightSkyDirection");
+
+			illumTriggerLocation = GL20.glGetUniformLocation(pId, "illumTrigger");
+			illumMaskLocation = GL20.glGetUniformLocation(pId, "illumMask");
+			
+			fogNearLocation = GL20.glGetUniformLocation(pId, "fogNear");
+			fogFarLocation = GL20.glGetUniformLocation(pId, "fogFar");
+			
+			cloudTopLocation = GL20.glGetUniformLocation(pId, "cloudTop");
+			cloudBottomLocation = GL20.glGetUniformLocation(pId, "cloudBottom");
+			cloudNearLocation = GL20.glGetUniformLocation(pId, "cloudNear");
+			
+			lightDirectionLocation = GL20.glGetUniformLocation(pId, "lightDirection");
+			lightColorLocation = GL20.glGetUniformLocation(pId, "lightColor");
+			midColorLocation = GL20.glGetUniformLocation(pId, "midColor");
+			shadowColorLocation = GL20.glGetUniformLocation(pId, "shadowColor");
+
+			lightWashTopLocation = GL20.glGetUniformLocation(pId, "lightWashTop");
+			lightWashBottomLocation = GL20.glGetUniformLocation(pId, "lightWashBottom");
+			lightSkyWashLocation = GL20.glGetUniformLocation(pId, "lightSkyWash");
+
+			flashColorLocation = GL20.glGetUniformLocation(pId, "flashColor");
+		}
+		
+		public void updateUniforms(int pId, ShaderEnvironment env) {
+			GL20.glUseProgram(pId);
+			
+			uniform(cloudColorLocation, env.cloudColor);
+			uniform(horizonColorLocation, env.horizonColor);
+			uniform(zenithColorLocation, env.zenithColor);
+			uniform(lightSkyColorLocation, env.lightSkyColor);
+			uniform(lightSkyDirectionLocation, env.lightSkyDirection);
+
+			GL20.glUniform1f(illumTriggerLocation, BlockLighting.illumTrigger);
+			GL20.glUniform1i(illumMaskLocation, env.illumMask);
+			
+			GL20.glUniform1f(fogNearLocation, env.fogNear);
+			GL20.glUniform1f(fogFarLocation, env.fogFar);
+			
+			GL20.glUniform1f(cloudTopLocation, env.cloudTop);
+			GL20.glUniform1f(cloudBottomLocation, env.cloudBottom);
+			GL20.glUniform1f(cloudNearLocation, env.cloudNear);
+			
+			uniform(lightDirectionLocation, env.lightDirection);
+			uniform(lightColorLocation, env.lightColor);
+			uniform(midColorLocation, env.midColor);
+			uniform(shadowColorLocation, env.shadowColor);
+
+			GL20.glUniform1f(lightWashTopLocation, env.lightWashTop);
+			GL20.glUniform1f(lightWashBottomLocation, env.lightWashBottom);
+			GL20.glUniform1f(lightSkyWashLocation, env.lightSkyWash);
+
+			uniform(flashColorLocation, flashOn ? flashColor : Color.BLACK);
+
+			GL20.glUseProgram(0);
+		}
+	}
+	
 	public static boolean flashOn = false;
 	public static Color flashColor = new Color(0x777777);
 	
-	public Vector3f lightDirection = new Vector3f(-0.55f, -0.65f, -0.45f);
-	public Vector3f lightSkyDirection = new Vector3f(-0.55f, -0.65f, -0.45f);
-	public Color lightColor = new Color(0xffffff);
-	public Color midColor = new Color(0xccccbb);
-	public Color shadowColor = new Color(0x8899bb);
+	public final Vector3f lightDirection = new Vector3f(-0.55f, -0.65f, -0.45f);
+	public final Vector3f lightSkyDirection = new Vector3f(-0.55f, -0.65f, -0.45f);
+	public final Vector4f lightColor = toVector(new Color(0xffffff), null);
+	public final Vector4f midColor = toVector(new Color(0xccccbb), null);
+	public final Vector4f shadowColor = toVector(new Color(0x8899bb), null);
 
-	public Color cloudColor = new Color(0xf1f8fa);
-	public Color horizonColor = new Color(0xdaefef);
-	public Color zenithColor = new Color(0x98d3ef);
-	public Color lightSkyColor = new Color(0xf2f7ff);
+	public final Vector4f cloudColor = toVector(new Color(0xf1f8fa), null);
+	public final Vector4f horizonColor = toVector(new Color(0xdaefef), null);
+	public final Vector4f zenithColor = toVector(new Color(0x98d3ef), null);
+	public final Vector4f lightSkyColor = toVector(new Color(0xf2f7ff), null);
 	
 	public float fogNear = 15f*Tile.size;
 	public float fogFar = 63f*Tile.size;
@@ -54,17 +152,17 @@ public class ShaderEnvironment {
 	}
 
 	public ShaderEnvironment setLightColors(Color lightColor, Color midColor, Color shadowColor) {
-		this.lightColor = lightColor;
-		this.midColor = midColor;
-		this.shadowColor = shadowColor;
+		toVector(lightColor, this.lightColor);
+		toVector(midColor, this.midColor);
+		toVector(shadowColor, this.shadowColor);
 		return this;
 	}
 	
 	public ShaderEnvironment setSkyColors(Color cloudColor, Color horizonColor, Color zenithColor, Color lightSkyColor) {
-		this.cloudColor = cloudColor;
-		this.horizonColor = horizonColor;
-		this.zenithColor = zenithColor;
-		this.lightSkyColor = lightSkyColor;
+		toVector(cloudColor, this.cloudColor);
+		toVector(horizonColor, this.horizonColor);
+		toVector(zenithColor, this.zenithColor);
+		toVector(lightSkyColor, this.lightSkyColor);
 		return this;
 	}
 
@@ -87,51 +185,21 @@ public class ShaderEnvironment {
 		setLighting(sun, WorldTime.getHourOfDay());
 	}
 
-	public void updateShader(Shader shader) {
-		int pId = shader.getProgramId();
-		GL20.glUseProgram(pId);
-		
-		uniform(GL20.glGetUniformLocation(pId, "cloudColor"), cloudColor);
-		uniform(GL20.glGetUniformLocation(pId, "horizonColor"), horizonColor);
-		uniform(GL20.glGetUniformLocation(pId, "zenithColor"), zenithColor);
-		uniform(GL20.glGetUniformLocation(pId, "lightSkyColor"), lightSkyColor);
-		uniform(GL20.glGetUniformLocation(pId, "lightSkyDirection"), lightSkyDirection);
-
-		GL20.glUniform1f(GL20.glGetUniformLocation(pId, "illumTrigger"), BlockLighting.illumTrigger);
-		GL20.glUniform1i(GL20.glGetUniformLocation(pId, "illumMask"), illumMask);
-		
-		GL20.glUniform1f(GL20.glGetUniformLocation(pId, "fogNear"), fogNear);
-		GL20.glUniform1f(GL20.glGetUniformLocation(pId, "fogFar"), fogFar);
-		
-		GL20.glUniform1f(GL20.glGetUniformLocation(pId, "cloudTop"), cloudTop);
-		GL20.glUniform1f(GL20.glGetUniformLocation(pId, "cloudBottom"), cloudBottom);
-		GL20.glUniform1f(GL20.glGetUniformLocation(pId, "cloudNear"), cloudNear);
-		
-		uniform(GL20.glGetUniformLocation(pId, "lightDirection"), lightDirection);
-		uniform(GL20.glGetUniformLocation(pId, "lightColor"), lightColor);
-		uniform(GL20.glGetUniformLocation(pId, "midColor"), midColor);
-		uniform(GL20.glGetUniformLocation(pId, "shadowColor"), shadowColor);
-
-		GL20.glUniform1f(GL20.glGetUniformLocation(pId, "lightWashTop"), lightWashTop);
-		GL20.glUniform1f(GL20.glGetUniformLocation(pId, "lightWashBottom"), lightWashBottom);
-		GL20.glUniform1f(GL20.glGetUniformLocation(pId, "lightSkyWash"), lightSkyWash);
-
-		uniform(GL20.glGetUniformLocation(pId, "flashColor"), flashOn ? flashColor : Color.BLACK);
-
-		GL20.glUseProgram(0);
+	public void updateShader(EnvironmentShader shader) {
+		shader.getEnvironmentUniforms().updateUniforms(shader.getProgramId(), this);
 	}
 
 	public void copyFrom(ShaderEnvironment s) {
 		lightDirection.set(s.lightDirection);
 		lightSkyDirection.set(s.lightSkyDirection);
-		lightColor = s.lightColor;
-		midColor = s.midColor;
-		shadowColor = s.shadowColor;
+		lightColor.set(s.lightColor);
+		midColor.set(s.midColor);
+		shadowColor.set(s.shadowColor);
 
-		cloudColor = s.cloudColor;
-		horizonColor = s.horizonColor;
-		zenithColor = s.zenithColor;
-		lightSkyColor = s.lightSkyColor;
+		cloudColor.set(s.cloudColor);
+		horizonColor.set(s.horizonColor);
+		zenithColor.set(s.zenithColor);
+		lightSkyColor.set(s.lightSkyColor);
 		
 		fogNear = s.fogNear;
 		fogFar = s.fogFar;
@@ -143,14 +211,14 @@ public class ShaderEnvironment {
 	}
 
 	public void blend(ShaderEnvironment s0, ShaderEnvironment s1, float s) {
-		lightColor = ColorBlend.blend(s0.lightColor, s1.lightColor, s);
-		midColor = ColorBlend.blend(s0.midColor, s1.midColor, s);
-		shadowColor = ColorBlend.blend(s0.shadowColor, s1.shadowColor, s);
+		s0.lightColor.lerp(s1.lightColor, s, this.lightColor);
+		s0.midColor.lerp(s1.midColor, s, this.midColor);
+		s0.shadowColor.lerp(s1.shadowColor, s, this.shadowColor);
 
-		cloudColor = ColorBlend.blend(s0.cloudColor, s1.cloudColor, s);
-		horizonColor = ColorBlend.blend(s0.horizonColor, s1.horizonColor, s);
-		zenithColor = ColorBlend.blend(s0.zenithColor, s1.zenithColor, s);
-		lightSkyColor = ColorBlend.blend(s0.lightSkyColor, s1.lightSkyColor, s);
+		s0.cloudColor.lerp(s1.cloudColor, s, this.cloudColor);
+		s0.horizonColor.lerp(s1.horizonColor, s, this.horizonColor);
+		s0.zenithColor.lerp(s1.zenithColor, s, this.zenithColor);
+		s0.lightSkyColor.lerp(s1.lightSkyColor, s, this.lightSkyColor);
 		
 		fogNear = MathUtils.lerp(s0.fogNear, s1.fogNear, s);
 		fogFar = MathUtils.lerp(s0.fogFar, s1.fogFar, s);
@@ -161,8 +229,10 @@ public class ShaderEnvironment {
 		lightSkyWash = MathUtils.lerp(s0.lightSkyWash, s1.lightSkyWash, s);
 	}
 	
+	// obsolete
 	public static ShaderEnvironment clearDay = new ShaderEnvironment();
 
+	// obsolete
 	public static ShaderEnvironment evening = new ShaderEnvironment()
 			.setLightColors(
 					new Color(0xfff2d9),
@@ -242,7 +312,5 @@ public class ShaderEnvironment {
 					new Color(0x516b98),
 					new Color(0xd5c6b8))
 			.setRenderStars(true, 0.75f, 0.85f, 1f);
-
-	public static ShaderEnvironment[] environments = {clearDay, evening, twilight, clearNight, cloudyNight, twilight, evening};
 
 }
