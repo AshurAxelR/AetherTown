@@ -12,8 +12,6 @@ import com.xrbpowered.aethertown.render.BasicGeometry;
 import com.xrbpowered.aethertown.render.LevelRenderer;
 import com.xrbpowered.aethertown.render.ObjectShader;
 import com.xrbpowered.aethertown.render.TexColor;
-import com.xrbpowered.aethertown.render.tiles.IllumLayer;
-import com.xrbpowered.aethertown.render.tiles.IllumPattern;
 import com.xrbpowered.aethertown.render.tiles.IllumTileComponent;
 import com.xrbpowered.aethertown.render.tiles.IllumTileObjectInfo;
 import com.xrbpowered.aethertown.render.tiles.TileComponent;
@@ -30,6 +28,8 @@ import com.xrbpowered.aethertown.world.gen.Fences;
 import com.xrbpowered.aethertown.world.gen.plot.houses.ArchitectureStyle;
 import com.xrbpowered.aethertown.world.gen.plot.houses.ArchitectureTileSet;
 import com.xrbpowered.aethertown.world.gen.plot.houses.HouseGenerator;
+import com.xrbpowered.aethertown.world.gen.plot.houses.IllumLayer;
+import com.xrbpowered.aethertown.world.gen.plot.houses.IllumPattern;
 
 public class HouseT extends TileTemplate implements ObserverPointProvider {
 

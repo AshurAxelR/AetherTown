@@ -4,6 +4,7 @@ import org.joml.Vector3f;
 
 import com.xrbpowered.aethertown.render.BlockLighting;
 import com.xrbpowered.aethertown.world.Tile;
+import com.xrbpowered.aethertown.world.gen.plot.houses.IllumLayer;
 
 public class IllumTileObjectInfo extends TileObjectInfo {
 

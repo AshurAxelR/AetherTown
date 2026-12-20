@@ -1,9 +1,9 @@
-package com.xrbpowered.aethertown.render;
+package com.xrbpowered.aethertown.render.terrain;
 
 import java.awt.Color;
 import java.util.ArrayList;
 
-import com.xrbpowered.aethertown.render.TerrainChunkBuilder.TerrainMeshActor;
+import com.xrbpowered.aethertown.render.terrain.TerrainChunkBuilder.TerrainMeshActor;
 import com.xrbpowered.aethertown.utils.Dir;
 import com.xrbpowered.aethertown.world.HeightMap;
 import com.xrbpowered.aethertown.world.Level;

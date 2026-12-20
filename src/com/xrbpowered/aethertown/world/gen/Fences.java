@@ -2,9 +2,9 @@ package com.xrbpowered.aethertown.world.gen;
 
 import com.xrbpowered.aethertown.render.LevelRenderer;
 import com.xrbpowered.aethertown.render.ObjectShader;
-import com.xrbpowered.aethertown.render.TerrainBuilder;
-import com.xrbpowered.aethertown.render.TerrainChunkBuilder;
 import com.xrbpowered.aethertown.render.TexColor;
+import com.xrbpowered.aethertown.render.terrain.TerrainBuilder;
+import com.xrbpowered.aethertown.render.terrain.TerrainChunkBuilder;
 import com.xrbpowered.aethertown.render.tiles.TileComponent;
 import com.xrbpowered.aethertown.render.tiles.TileObjectInfo;
 import com.xrbpowered.aethertown.utils.Corner;

@@ -6,8 +6,6 @@ import java.util.Random;
 import com.xrbpowered.aethertown.actions.EnterHomeAction;
 import com.xrbpowered.aethertown.actions.HouseTileAction;
 import com.xrbpowered.aethertown.actions.menus.ShopActionMenu;
-import com.xrbpowered.aethertown.render.tiles.IllumLayer;
-import com.xrbpowered.aethertown.render.tiles.IllumPattern;
 import com.xrbpowered.aethertown.render.tiles.IllumTileComponent;
 import com.xrbpowered.aethertown.state.items.FoodItem.FoodItemType;
 import com.xrbpowered.aethertown.utils.Shuffle;

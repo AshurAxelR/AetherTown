@@ -1,8 +1,6 @@
 package com.xrbpowered.aethertown.world.gen.plot.houses;
 
 import com.xrbpowered.aethertown.AetherTown;
-import com.xrbpowered.aethertown.render.tiles.IllumLayer;
-import com.xrbpowered.aethertown.render.tiles.IllumPattern;
 import com.xrbpowered.aethertown.render.tiles.IllumTileComponent;
 import com.xrbpowered.aethertown.utils.Dir;
 import com.xrbpowered.aethertown.world.Tile;

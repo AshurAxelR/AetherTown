@@ -2,7 +2,7 @@ package com.xrbpowered.aethertown.world;
 
 import java.util.Random;
 
-import com.xrbpowered.aethertown.render.TerrainChunkBuilder;
+import com.xrbpowered.aethertown.render.terrain.TerrainChunkBuilder;
 import com.xrbpowered.aethertown.utils.Corner;
 import com.xrbpowered.aethertown.utils.Dir;
 import com.xrbpowered.aethertown.utils.MathUtils;

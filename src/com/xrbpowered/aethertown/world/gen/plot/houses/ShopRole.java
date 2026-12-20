@@ -3,8 +3,6 @@ package com.xrbpowered.aethertown.world.gen.plot.houses;
 import java.util.Random;
 
 import com.xrbpowered.aethertown.actions.HouseTileAction;
-import com.xrbpowered.aethertown.render.tiles.IllumLayer;
-import com.xrbpowered.aethertown.render.tiles.IllumPattern;
 
 class ShopRole extends HouseRole {
 	

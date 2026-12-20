@@ -1,4 +1,4 @@
-package com.xrbpowered.aethertown.render.tiles;
+package com.xrbpowered.aethertown.world.gen.plot.houses;
 
 import com.xrbpowered.aethertown.AetherTown;
 

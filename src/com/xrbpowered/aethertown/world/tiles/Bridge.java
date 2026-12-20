@@ -4,7 +4,6 @@ import java.util.Random;
 
 import com.xrbpowered.aethertown.AetherTown;
 import com.xrbpowered.aethertown.render.LevelRenderer;
-import com.xrbpowered.aethertown.render.tiles.IllumLayer;
 import com.xrbpowered.aethertown.render.tiles.TileObjectInfo;
 import com.xrbpowered.aethertown.world.Tile;
 import com.xrbpowered.aethertown.world.Token;
@@ -14,6 +13,7 @@ import com.xrbpowered.aethertown.world.gen.Lamps;
 import com.xrbpowered.aethertown.world.gen.Tunnels;
 import com.xrbpowered.aethertown.world.gen.Tunnels.TunnelInfo;
 import com.xrbpowered.aethertown.world.gen.Tunnels.TunnelType;
+import com.xrbpowered.aethertown.world.gen.plot.houses.IllumLayer;
 import com.xrbpowered.aethertown.world.tiles.Street.StreetTile;
 
 public class Bridge extends TunnelTileTemplate {

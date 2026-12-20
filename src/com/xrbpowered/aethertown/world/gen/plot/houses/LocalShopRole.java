@@ -4,7 +4,6 @@ import java.awt.Color;
 import java.util.Random;
 
 import com.xrbpowered.aethertown.actions.HouseTileAction;
-import com.xrbpowered.aethertown.render.tiles.IllumPattern;
 import com.xrbpowered.aethertown.world.gen.plot.houses.ArchitectureTileSet.DoorInfo;
 
 public class LocalShopRole extends HouseRole {

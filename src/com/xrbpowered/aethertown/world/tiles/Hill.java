@@ -3,7 +3,7 @@ package com.xrbpowered.aethertown.world.tiles;
 import java.util.Random;
 
 import com.xrbpowered.aethertown.render.LevelRenderer;
-import com.xrbpowered.aethertown.render.TerrainMaterial;
+import com.xrbpowered.aethertown.render.terrain.TerrainMaterial;
 import com.xrbpowered.aethertown.utils.Corner;
 import com.xrbpowered.aethertown.utils.Dir;
 import com.xrbpowered.aethertown.utils.MathUtils;

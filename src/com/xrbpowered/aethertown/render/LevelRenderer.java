@@ -5,8 +5,9 @@ import java.util.ArrayList;
 import org.joml.Vector2f;
 import org.lwjgl.opengl.GL11;
 
-import com.xrbpowered.aethertown.render.TerrainChunkBuilder.TerrainMeshActor;
 import com.xrbpowered.aethertown.render.env.SkyBuffer;
+import com.xrbpowered.aethertown.render.terrain.TerrainBuilder;
+import com.xrbpowered.aethertown.render.terrain.TerrainChunkBuilder.TerrainMeshActor;
 import com.xrbpowered.aethertown.render.tiles.TileRenderer;
 import com.xrbpowered.aethertown.world.Level;
 import com.xrbpowered.aethertown.world.Tile;

@@ -10,11 +10,11 @@ import com.xrbpowered.aethertown.actions.menus.LibraryActionMenu;
 import com.xrbpowered.aethertown.actions.menus.MuseumActionMenu;
 import com.xrbpowered.aethertown.actions.menus.OfficeActionMenu;
 import com.xrbpowered.aethertown.actions.menus.ShopActionMenu;
-import com.xrbpowered.aethertown.render.tiles.IllumLayer;
 import com.xrbpowered.aethertown.ui.dialogs.TileActionMenu;
 import com.xrbpowered.aethertown.world.Tile;
 import com.xrbpowered.aethertown.world.gen.plot.houses.HouseGenerator;
 import com.xrbpowered.aethertown.world.gen.plot.houses.HouseRole;
+import com.xrbpowered.aethertown.world.gen.plot.houses.IllumLayer;
 import com.xrbpowered.aethertown.world.stars.WorldTime;
 import com.xrbpowered.aethertown.world.tiles.HouseT;
 

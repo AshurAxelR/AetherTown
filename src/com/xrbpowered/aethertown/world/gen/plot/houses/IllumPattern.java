@@ -1,6 +1,6 @@
-package com.xrbpowered.aethertown.render.tiles;
+package com.xrbpowered.aethertown.world.gen.plot.houses;
 
-import static com.xrbpowered.aethertown.render.tiles.IllumLayer.*;
+import static com.xrbpowered.aethertown.world.gen.plot.houses.IllumLayer.*;
 
 import java.util.Random;
 

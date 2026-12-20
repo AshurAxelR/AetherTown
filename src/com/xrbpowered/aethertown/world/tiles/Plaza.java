@@ -4,7 +4,7 @@ import java.awt.Color;
 import java.util.Random;
 
 import com.xrbpowered.aethertown.render.LevelRenderer;
-import com.xrbpowered.aethertown.render.TerrainMaterial;
+import com.xrbpowered.aethertown.render.terrain.TerrainMaterial;
 import com.xrbpowered.aethertown.world.Tile;
 import com.xrbpowered.aethertown.world.TileTemplate;
 import com.xrbpowered.aethertown.world.gen.Fences;

@@ -4,12 +4,12 @@ import static com.xrbpowered.aethertown.ui.hud.Hud.showToast;
 
 import com.xrbpowered.aethertown.actions.LeisureActions;
 import com.xrbpowered.aethertown.actions.TileAction;
-import com.xrbpowered.aethertown.render.tiles.IllumLayer;
 import com.xrbpowered.aethertown.state.Earnings;
 import com.xrbpowered.aethertown.ui.dialogs.ConfirmDialog;
 import com.xrbpowered.aethertown.ui.dialogs.TileActionMenu;
 import com.xrbpowered.aethertown.ui.dialogs.TileActionMenuDialog;
 import com.xrbpowered.aethertown.world.Tile;
+import com.xrbpowered.aethertown.world.gen.plot.houses.IllumLayer;
 import com.xrbpowered.aethertown.world.stars.WorldTime;
 
 public class OfficeActionMenu extends TileActionMenu {

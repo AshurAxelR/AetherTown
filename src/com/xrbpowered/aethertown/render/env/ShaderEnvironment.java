@@ -10,9 +10,9 @@ import org.joml.Vector4f;
 import org.lwjgl.opengl.GL20;
 
 import com.xrbpowered.aethertown.render.BlockLighting;
-import com.xrbpowered.aethertown.render.tiles.IllumLayer;
 import com.xrbpowered.aethertown.utils.MathUtils;
 import com.xrbpowered.aethertown.world.Tile;
+import com.xrbpowered.aethertown.world.gen.plot.houses.IllumLayer;
 import com.xrbpowered.aethertown.world.stars.WorldTime;
 
 public class ShaderEnvironment {

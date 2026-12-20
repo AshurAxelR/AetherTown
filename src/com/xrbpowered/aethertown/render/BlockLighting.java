@@ -6,11 +6,11 @@ import java.util.HashMap;
 import org.joml.Vector3f;
 import org.joml.Vector4f;
 
-import com.xrbpowered.aethertown.render.tiles.IllumLayer;
 import com.xrbpowered.aethertown.utils.Dir8;
 import com.xrbpowered.aethertown.utils.MathUtils;
 import com.xrbpowered.aethertown.world.Level;
 import com.xrbpowered.aethertown.world.Tile;
+import com.xrbpowered.aethertown.world.gen.plot.houses.IllumLayer;
 import com.xrbpowered.gl.res.texture.FloatDataTexture;
 import com.xrbpowered.gl.res.texture.Texture;
 

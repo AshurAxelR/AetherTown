@@ -1,6 +1,6 @@
-package com.xrbpowered.aethertown.render;
+package com.xrbpowered.aethertown.render.terrain;
 
-import static com.xrbpowered.aethertown.render.TerrainBuilder.chunkSize;
+import static com.xrbpowered.aethertown.render.terrain.TerrainBuilder.chunkSize;
 
 import java.awt.Color;
 import java.util.ArrayList;
@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import org.joml.Vector3f;
 import org.joml.Vector3i;
 
-import com.xrbpowered.aethertown.render.env.TerrainTexture;
+import com.xrbpowered.aethertown.render.ObjectShader;
 import com.xrbpowered.aethertown.utils.Corner;
 import com.xrbpowered.aethertown.utils.Dir;
 import com.xrbpowered.aethertown.utils.MathUtils;
