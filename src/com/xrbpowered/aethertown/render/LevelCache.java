@@ -131,6 +131,10 @@ public class LevelCache {
 	public void expel(LevelInfo info) {
 		CacheEntry c = infoMap.get(info);
 		if(c!=null) {
+			if(c.renderer!=null) {
+				c.renderer.release();
+				c.renderer = null;
+			}
 			infoMap.remove(info);
 			list.remove(c);
 			storage -= info.size*info.size;
