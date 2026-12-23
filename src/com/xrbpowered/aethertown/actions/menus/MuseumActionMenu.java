@@ -7,8 +7,8 @@ import com.xrbpowered.aethertown.actions.TileAction;
 import com.xrbpowered.aethertown.ui.dialogs.ConfirmDialog;
 import com.xrbpowered.aethertown.ui.dialogs.StarChartDialog;
 import com.xrbpowered.aethertown.ui.dialogs.TileActionMenu;
+import com.xrbpowered.aethertown.ui.starchart.ChartStar;
 import com.xrbpowered.aethertown.world.Tile;
-import com.xrbpowered.aethertown.world.stars.chart.ChartStar;
 
 public class MuseumActionMenu extends TileActionMenu {
 

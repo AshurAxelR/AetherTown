@@ -48,7 +48,7 @@ public class StreetSlope extends TunnelTileTemplate {
 	
 	@Override
 	public int getNoTunnelGroundY(Tile tile, Corner c) {
-		c = c.rotate(tile.d); // wtf, Corner.rotate not working?
+		c = c.rotate(tile.d);
 		if(tile.d==Dir.north || tile.d==Dir.south)  
 			return (c==Corner.ne || c==Corner.nw) ? tile.basey-h : tile.basey;
 		else
@@ -222,7 +222,7 @@ public class StreetSlope extends TunnelTileTemplate {
 				Tunnels.createHillBridge(r, tile, tile.basey-h);
 			else
 				r.terrain.addWalls(tile.x, tile.z, tile.basey-h);
-			// FIXME when needed slope handrails 
+
 			if(tile.getFence(dl)==FenceType.handrail) {
 				handrailL.addInstance(r, new TileObjectInfo(tile).rotate(dl));
 				Fences.createHandrailPoles(r, tile, dl, -h, 0);

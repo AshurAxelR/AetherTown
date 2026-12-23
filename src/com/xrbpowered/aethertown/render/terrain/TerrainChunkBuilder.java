@@ -187,7 +187,7 @@ public class TerrainChunkBuilder {
 		Vector3f pos2 = pos(p2);
 		Vector3f norm = new Vector3f(d.dx, 0, d.dz);
 		Face face = new Triangle(b.addVertex(), b.addVertex(), b.addVertex());
-		initVertex(face.vertices[0], pos0, norm); // FIXME vertical tex coord
+		initVertex(face.vertices[0], pos0, norm); // TODO vertical tex coord
 		initVertex(face.vertices[1], pos1, norm);
 		initVertex(face.vertices[2], pos2, norm);
 		b.add(face);
@@ -200,7 +200,7 @@ public class TerrainChunkBuilder {
 		Vector3f pos3 = pos(p3);
 		Vector3f norm = new Vector3f(d.dx, 0, d.dz);
 		Face face = new Quad(b.addVertex(), b.addVertex(), b.addVertex(), b.addVertex());
-		initVertex(face.vertices[0], pos0, norm); // FIXME vertical tex coord
+		initVertex(face.vertices[0], pos0, norm); // TODO vertical tex coord
 		initVertex(face.vertices[1], pos1, norm);
 		initVertex(face.vertices[2], pos2, norm);
 		initVertex(face.vertices[3], pos3, norm);

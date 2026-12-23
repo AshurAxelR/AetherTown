@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.LinkedList;
 
 import com.xrbpowered.aethertown.AetherTown;
+import com.xrbpowered.aethertown.ui.starchart.ChartStar;
 import com.xrbpowered.aethertown.utils.Dir;
 import com.xrbpowered.aethertown.utils.Dir8;
 import com.xrbpowered.aethertown.utils.Rand;
@@ -14,7 +15,6 @@ import com.xrbpowered.aethertown.world.region.LevelInfo.LevelConnection;
 import com.xrbpowered.aethertown.world.region.PortalSystem.PortalInfo;
 import com.xrbpowered.aethertown.world.stars.Star;
 import com.xrbpowered.aethertown.world.stars.StarData;
-import com.xrbpowered.aethertown.world.stars.chart.ChartStar;
 
 public class Region {
 

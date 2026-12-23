@@ -7,9 +7,9 @@ import java.awt.geom.Point2D;
 import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 
+import com.xrbpowered.aethertown.ui.starchart.ChartStar;
+import com.xrbpowered.aethertown.ui.starchart.Projection;
 import com.xrbpowered.aethertown.world.region.Region;
-import com.xrbpowered.aethertown.world.stars.chart.ChartStar;
-import com.xrbpowered.aethertown.world.stars.chart.Projection;
 import com.xrbpowered.zoomui.GraphAssist;
 
 public class StarChartImage extends ImageGenerator {

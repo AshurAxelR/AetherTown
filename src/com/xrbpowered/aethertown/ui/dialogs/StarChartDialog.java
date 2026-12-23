@@ -4,10 +4,10 @@ import static com.xrbpowered.aethertown.AetherTown.ui;
 
 import com.xrbpowered.aethertown.ui.ImageBrowserPane;
 import com.xrbpowered.aethertown.ui.StarChartImage;
+import com.xrbpowered.aethertown.ui.starchart.CylinderProjection;
+import com.xrbpowered.aethertown.ui.starchart.HemisphereProjection;
+import com.xrbpowered.aethertown.ui.starchart.Projection;
 import com.xrbpowered.aethertown.world.region.Region;
-import com.xrbpowered.aethertown.world.stars.chart.CylinderProjection;
-import com.xrbpowered.aethertown.world.stars.chart.HemisphereProjection;
-import com.xrbpowered.aethertown.world.stars.chart.Projection;
 import com.xrbpowered.zoomui.UIContainer;
 
 public class StarChartDialog extends FullscreenDialogNode {

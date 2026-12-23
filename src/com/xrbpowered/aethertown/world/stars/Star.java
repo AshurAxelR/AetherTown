@@ -1,7 +1,7 @@
 package com.xrbpowered.aethertown.world.stars;
 
-import com.xrbpowered.aethertown.world.stars.chart.ChartStar;
-import com.xrbpowered.aethertown.world.stars.chart.Projection;
+import com.xrbpowered.aethertown.ui.starchart.ChartStar;
+import com.xrbpowered.aethertown.ui.starchart.Projection;
 
 public class Star implements Comparable<Star> {
 	

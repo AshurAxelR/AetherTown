@@ -1,4 +1,4 @@
-package com.xrbpowered.aethertown.world.stars.chart;
+package com.xrbpowered.aethertown.ui.starchart;
 
 import java.awt.Shape;
 import java.awt.geom.Point2D;

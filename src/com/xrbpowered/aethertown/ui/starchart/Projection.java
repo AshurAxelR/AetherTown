@@ -1,4 +1,4 @@
-package com.xrbpowered.aethertown.world.stars.chart;
+package com.xrbpowered.aethertown.ui.starchart;
 
 import static com.xrbpowered.zoomui.GraphAssist.CENTER;
 
