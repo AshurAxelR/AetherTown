@@ -6,7 +6,6 @@ import com.xrbpowered.aethertown.actions.EnterChurchAction;
 import com.xrbpowered.aethertown.actions.TileAction;
 import com.xrbpowered.aethertown.render.LevelRenderer;
 import com.xrbpowered.aethertown.render.ObjectShader;
-import com.xrbpowered.aethertown.render.TexColor;
 import com.xrbpowered.aethertown.render.env.SeasonalTexture;
 import com.xrbpowered.aethertown.render.tiles.IllumTileComponent;
 import com.xrbpowered.aethertown.render.tiles.IllumTileObjectInfo;
@@ -32,7 +31,7 @@ public class ChurchT extends TileTemplate {
 	private static final IllumLayer illumLayer = IllumLayer.alwaysOn;
 	private static final float illumTrigger = 2f;
 	
-	private static IllumTileComponent mid, front1, front2, front3, front4, back1, back2;
+	private static IllumTileComponent mid, front, back;
 	private static TileComponent midRoof, chapelRoof;
 
 	public static Texture roofTexture;
@@ -73,30 +72,14 @@ public class ChurchT extends TileTemplate {
 				ObjMeshLoader.loadObj("models/church/church_mid.obj", 0, 1f, ObjectShader.vertexInfo),
 				new Texture("models/church/church_mid.png", false, true, false),
 				new Texture("models/church/church_mid_illum.png", false, true, false));
-		front1 = new IllumTileComponent(
-				ObjMeshLoader.loadObj("models/church/church_front_1.obj", 0, 1f, ObjectShader.vertexInfo),
-				new Texture("models/church/church_front_1.png", false, true, false),
-				new Texture("models/church/church_front_1_illum.png", false, true, false));
-		front2 = new IllumTileComponent(
-				ObjMeshLoader.loadObj("models/church/church_front_2.obj", 0, 1f, ObjectShader.vertexInfo),
-				new Texture("models/church/church_front_2.png", false, true, false),
-				new Texture("models/church/church_front_2_illum.png", false, true, false));
-		front3 = new IllumTileComponent(
-				ObjMeshLoader.loadObj("models/church/church_front_3.obj", 0, 1f, ObjectShader.vertexInfo),
-				new Texture("models/church/church_front_3.png", false, true, false),
-				TexColor.get(Color.BLACK));
-		front4 = new IllumTileComponent(
-				ObjMeshLoader.loadObj("models/church/church_front_4.obj", 0, 1f, ObjectShader.vertexInfo),
-				new Texture("models/church/church_front_4.png", false, true, false),
-				new Texture("models/church/church_front_4_illum.png", false, true, false));
-		back1 = new IllumTileComponent(
-				ObjMeshLoader.loadObj("models/church/church_back_1.obj", 0, 1f, ObjectShader.vertexInfo),
-				new Texture("models/church/church_front_1.png", false, true, false),
-				new Texture("models/church/church_front_1_illum.png", false, true, false));
-		back2 = new IllumTileComponent(
-				ObjMeshLoader.loadObj("models/church/church_back_2.obj", 0, 1f, ObjectShader.vertexInfo),
-				new Texture("models/church/church_back_2.png", false, true, false),
-				new Texture("models/church/church_back_2_illum.png", false, true, false));
+		front = new IllumTileComponent(
+				ObjMeshLoader.loadObj("models/church/church_front.obj", 0, 1f, ObjectShader.vertexInfo),
+				new Texture("models/church/church_front.png", false, true, false),
+				new Texture("models/church/church_front_illum.png", false, true, false));
+		back = new IllumTileComponent(
+				ObjMeshLoader.loadObj("models/church/church_back.obj", 0, 1f, ObjectShader.vertexInfo),
+				new Texture("models/church/church_back.png", false, true, false),
+				new Texture("models/church/church_back_illum.png", false, true, false));
 		midRoof = new TileComponent(
 				ObjMeshLoader.loadObj("models/church/church_mid_roof.obj", 0, 1f, ObjectShader.vertexInfo),
 				roofTexture);
@@ -114,20 +97,14 @@ public class ChurchT extends TileTemplate {
 			IllumTileObjectInfo info = new IllumTileObjectInfo(tile, 0.5f*dr.dx, 0, 0.5f*dr.dz).illum(illumLayer, illumTrigger);
 			TileObjectInfo roofInfo = new TileObjectInfo(tile, 0.5f*dr.dx, 0, 0.5f*dr.dz);
 			if(sub.j==1) {
-				front1.addInstance(r, info);
-				front2.addInstance(r, info);
-				front3.addInstance(r, info);
-				front4.addInstance(r, info);
+				front.addInstance(r, info);
 				chapelRoof.addInstance(r, roofInfo);
 				r.pointLights.setLight(tile.getAdj(tile.d.flip()), 0.5f*dr.dx, 10f, 0.5f*dr.dz, 4f);
 			}
-			else if(sub.j==sub.parent.fwd-2) {
-				back1.addInstance(r, info);
-				back2.addInstance(r, info);
-			}
-			else {
+			else if(sub.j==sub.parent.fwd-2)
+				back.addInstance(r, info);
+			else
 				mid.addInstance(r, info);
-			}
 			midRoof.addInstance(r, roofInfo);
 		}
 		if(sub.j==1)
